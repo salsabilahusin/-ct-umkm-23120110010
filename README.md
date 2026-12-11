@@ -1,4 +1,4 @@
-# `<isi: nama UMKM>`: `<isi: judul singkat solusi, misalnya "Tiket Servis Digital">`
+# Reseller Frozen Food: Hitung Komisi Reseller Otomatis
 
 > [!IMPORTANT]
 > **Isi saat kickoff, lalu jadikan commit pertama kamu.** Bagian yang wajib terisi di commit pertama: **1. Identitas**, **2. Kasus**, dan **3. Data lapangan** (kolom "Rencana" saja). Hapus setiap teks `<isi: ...>` seutuhnya (termasuk tanda `< >`), lalu tulis isianmu sendiri di tempatnya. Bagian lain diisi bertahap sesuai minggu di **Timeline**.
@@ -11,9 +11,9 @@ Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membuka
 
 | | |
 |---|---|
-| NIM | `<isi: NIM>` |
-| Nama panggilan (opsional) | `<isi: boleh dikosongkan>` |
-| Repo | `https://github.com/<isi: username>/ct-umkm-<isi: NIM>` |
+| NIM | `23120110010` |
+| Nama panggilan (opsional) | |
+| Repo | `https://github.com/USERNAME_GITHUB_KAMU/ct-umkm-23120110010` |
 
 ## 2. Kasus
 
@@ -21,26 +21,24 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 | | |
 |---|---|
-| Nomor kasus | `<isi: nomor>` |
-| Jenis UMKM | `<isi: jenis UMKM dari bank kasus>` |
-| Kelompok kasus | `<isi: misalnya Antrean & status order>` |
-| Masalah utama (bank kasus) | `<isi: salin persis>` |
-| Masalah utama (kalimatku) | `<isi: satu kalimat yang menyebut siapa yang rugi dan kapan masalah itu terjadi>` |
-| Tantangan Bonus | `<isi: salin dari bank kasus>` |
+| Nomor kasus | 34 |
+| Jenis UMKM | Reseller frozen food |
+| Kelompok kasus | Member, tagihan & loyalitas |
+| Masalah utama (bank kasus) | Komisi reseller dihitung manual tiap bulan |
+| Masalah utama (kalimatku) | Pemilik usaha reseller frozen food kehilangan waktu dan berisiko salah hitung setiap akhir bulan, karena komisi tiap reseller harus dihitung manual dari nota dan rekap Excel. |
+| Tantangan Bonus | Level reseller (bronze/silver/gold) berdasarkan omzet |
 
 ## 3. Data lapangan: rencana dan realisasi
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `<isi: narasumber / transaksi>`
+Jalur yang saya pilih: narasumber
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `<isi: misalnya pemilik usaha laundry dekat kampus>` | `<isi: UMKM sejenis kasus saya>` | `<isi: tatap muka, PTS−4>` | `<isi: belum / selesai, lihat docs/01>` |
-| N2 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
-| N3 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
-
-Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
+| N1 | Pemilik usaha reseller frozen food | Pelaku langsung: menerima order reseller, merekap penjualan, menghitung komisi | Chat WhatsApp tertulis, PTS−4 | Belum, lihat docs/01 |
+| N2 | Reseller aktif frozen food | Pelaku langsung: menerima order, mencatat nota, ikut merekap penjualan | Chat WhatsApp tertulis, PTS−4 | Belum, lihat docs/01 |
+| N3 | Pelanggan tetap reseller frozen food | Pembeli rutin yang memesan lewat reseller | Chat WhatsApp tertulis, PTS−4 | Belum, lihat docs/01 |
 
 ## 4. Tautan
 

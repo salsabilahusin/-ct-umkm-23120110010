@@ -139,102 +139,76 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+A (narasumber)
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+Data diambil lewat chat WhatsApp dari tiga orang yang terlibat langsung dengan usaha reseller frozen food: pemilik usaha (N1), reseller aktif (N2), dan pelanggan tetap reseller (N3). Pertanyaan dikirim tertulis dan dijawab tertulis pada [ISI SENDIRI: waktu relatif, misalnya PTS−4]. Ketiganya diminta izin bahwa jawaban dipakai untuk tugas kuliah dan tampil di internet tanpa nama dan tanpa nama usaha: `Izin: ya (tertulis di chat)` [KONFIRMASI: hapus kalimat ini kalau izin belum didapat, lalu minta dulu]. Jawaban diringkas dengan kalimat sendiri. Nama, nomor HP, alamat, dan nama usaha tidak ditulis.
 
-### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
+### 5.3A Narasumber
 
 #### N1
 
 | | |
 |---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | Pemilik usaha reseller frozen food |
+| Hubungan dengan kasus | Pelaku langsung kasus: menerima order reseller, merekap penjualan, dan menghitung komisi |
+| Cara dan lama | Chat WhatsApp, 7 menit|
+| Izin | ya (tertulis di chat) |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Bulan lalu ada berapa reseller yang order, dan order mereka dicatat di mana? | Sekitar 10 reseller order dalam sebulan. Pesanan masuk lewat WhatsApp, dicatat di nota bon, lalu semua transaksi direkap ke Excel untuk menghitung omzet dan komisi. |
+| 2 | Ceritakan dari awal terakhir kali menghitung komisi akhir bulan: mulai dari mana, pakai apa, berapa lama? | Mengumpulkan nota dan rekap Excel, mengecek jumlah produk terjual tiap reseller, lalu menghitung komisi di Excel. Selesai sekitar 1 jam. |
+| 3 | Ambil satu order bulan lalu: komisinya berapa dan bagaimana hitungannya? | Satu reseller beromzet Rp2.000.000 mendapat komisi Rp200.000, dihitung sesuai ketentuan komisi yang berlaku dan dicatat di rekap Excel. [KONFIRMASI: pastikan ini kejadian nyata bulan lalu, bukan sekadar contoh] |
+| 4 | Kapan terakhir komisi selisih atau diprotes? Apa yang terjadi? | Sekitar 3 bulan lalu jumlah penjualan di Excel berbeda dengan nota. Diselesaikan dengan mengecek ulang nota dan Excel sampai jumlah transaksi cocok. |
+| 5 | Bulan lalu ada order batal atau retur? Berapa, dan pengaruhnya ke komisi? | Tidak ada retur. Barang habis sekitar 2 kali sehingga pesanan hanya terpenuhi sebagian, dan penjualan (dasar komisi) dihitung dari produk yang benar-benar terjual. |
+| 6 | Bagaimana tahu reseller mana yang omzetnya terbesar bulan lalu? | Melihat rekap Excel per reseller (jumlah produk terjual dan total omzet), dipakai untuk evaluasi penjualan dan pertimbangan bonus. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "pesanan dari reseller sangat menguntungkan"
 
 #### N2
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Reseller aktif frozen food |
+| Hubungan dengan kasus | Pelaku langsung kasus: menerima order lewat WhatsApp, mencatat nota, dan ikut merekap penjualan |
+| Cara dan lama | Chat WhatsApp, 6 menit |
+| Izin | ya (tertulis di chat) |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Order masuk lewat apa dan dicatat di mana? | Order masuk lewat pesanan WhatsApp, dicatat di nota bon, dan akumulasi penjualan dicatat di Excel. |
+| 2 | Bagaimana perhitungan akhir bulan dikerjakan dan berapa lama? | Dihitung memakai Excel, butuh sekitar 1 jam. |
+| 3 | Kapan terakhir ada selisih atau pengecekan ulang? | Sekitar 3 bulan lalu melakukan cross check penjualan antara Excel dan nota penjualan. |
+| 4 | Dalam sebulan kira-kira berapa produk yang terjual? | Bisa lebih dari 100 produk per bulan, jumlahnya tidak menetap. |
+| 5 | Ada order batal, retur, atau barang habis? | Barang habis sekitar 2 kali sebulan. Sejauh ini belum ada retur. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "untung dengan penjualan jadi reseller lumayan menguntungkan"
 
 #### N3
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Pelanggan tetap reseller frozen food |
+| Hubungan dengan kasus | Pembeli rutin yang memesan lewat reseller |
+| Cara dan lama | Chat WhatsApp, 8 menit  |
+| Izin | ya (tertulis di chat) |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Pembelian frozen food terakhir dari reseller: lewat apa, beli apa, total berapa? | Lewat WhatsApp. Membeli beberapa jenis frozen food (sosis, nugget, bakso), total sekitar Rp150.000. |
+| 2 | Waktu itu tahu daftar produk dan harga dari mana? | Dari reseller lewat WhatsApp, biasanya berupa foto produk dan daftar harga, lalu pelanggan memilih. |
+| 3 | Pernah barang yang dipesan ternyata habis, atau harganya beda dari info awal? | Pernah produk yang dipesan kosong. Reseller memberi kabar lewat WhatsApp dan menawarkan produk pengganti. Soal beda harga belum pernah ada masalah. |
+| 4 | Pernah barang salah, rusak, atau telat? Bagaimana ke reseller dan hasilnya? | Belum pernah menerima barang salah atau rusak. Kalau pengiriman terlambat, reseller memberi kabar lebih dulu. |
+| 5 | Sebulan terakhir beli berapa kali, dan dari berapa reseller berbeda? | Sekitar 3 kali pembelian, dari 1 reseller tetap. |
 
-Kutipan langsung: "`<isi>`"
-
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
+Kutipan langsung: "lebih enak beli di reseller karena bisa di anterin"
 
 ### 5.4 Temuan awal
 
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+| TA1 | Order masuk lewat WhatsApp dan dicatat di nota bon, lalu direkap ulang ke Excel. | N1, N2, N3 |
+| TA2 | Menghitung komisi akhir bulan dikerjakan manual dengan Excel dan memakan sekitar 1 jam. | N1, N2 |
+| TA3 | Pernah ada selisih jumlah penjualan antara Excel dan nota (sekitar 3 bulan lalu), dan diselesaikan dengan mengecek ulang nota satu per satu. | N1, N2 |
