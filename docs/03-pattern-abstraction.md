@@ -128,9 +128,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | Order reseller selalu masuk lewat WhatsApp, lalu dicatat dua kali oleh pelaku: di nota bon, kemudian direkap ulang ke Excel. Pencatatan ganda ini pernah menimbulkan selisih jumlah penjualan antara Excel dan nota (sekitar 3 bulan lalu). | Order masuk lewat WhatsApp pada 3 dari 3 narasumber. Dicatat dua kali (nota bon lalu Excel) oleh 2 dari 2 pelaku langsung. Selisih Excel dan nota pernah terjadi 1 kali dalam sekitar 3 bulan terakhir, disebut oleh 2 dari 2 pelaku langsung | N1, N2, N3 | FW2 mencatat order per reseller satu kali saja di aplikasi (entitas ORDER dan ITEM_ORDER), sehingga tidak perlu nota dan Excel terpisah yang harus dicocokkan. |
+| P2 | Perhitungan akhir bulan dikerjakan manual dengan Excel dan memakan waktu sekitar 1 jam. | 2 dari 2 pelaku langsung (pemilik dan reseller aktif) menghitung manual di Excel, dan keduanya menyebut sekitar 1 jam | N1, N2 | FW3 menghitung komisi otomatis dari order yang sudah tersimpan: jumlah terjual dikali harga satuan, dikali persentase komisi reseller. Tidak ada input ulang. Omzet per reseller yang sama dipakai Bonus untuk menentukan level. |
+| P3 | Barang habis dialami semua narasumber, sehingga pesanan hanya terpenuhi sebagian. Retur dan barang salah atau rusak belum pernah terjadi. | 3 dari 3 narasumber pernah mengalami barang habis (N1 dan N2 sekitar 2 kali sebulan; N3 pernah 1 pesanan yang kosong). 0 dari 3 pernah mengalami retur atau menerima barang salah atau rusak | N1, N2, N3 | Atribut `jumlahPesan` dan `jumlahTerjual` dibedakan di ITEM_ORDER, dan komisi (FW3) dihitung dari `jumlahTerjual`. Atribut `tersedia` di PRODUK (FW1) menandai produk yang habis. Retur tidak dimodelkan (lihat 5.3). |
 
 ### 5.2 Model data
 
@@ -138,34 +138,62 @@ Diagram (dianjurkan). Ganti nama entitas dan atribut:
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    RESELLER ||--o{ ORDER : "membuat"
+    ORDER ||--|{ ITEM_ORDER : "memuat"
+    PRODUK ||--o{ ITEM_ORDER : "dipesan di"
+    PRODUK {
+        string kodeProduk PK "SSG-01"
+        string namaProduk "Sosis ayam"
+        int harga "harga katalog, rupiah"
+        boolean tersedia "ya atau tidak"
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    RESELLER {
+        string kodeReseller PK "R-01"
+        string panggilan "Reseller A"
+        int persenKomisi "10"
+    }
+    ORDER {
+        string noOrder PK "O-001"
+        string kodeReseller FK "R-01"
+        date tglOrder "2026-12-11"
+    }
+    ITEM_ORDER {
+        string idItem PK "O-001-1"
+        string noOrder FK "O-001"
+        string kodeProduk FK "SSG-01"
+        int jumlahPesan "10"
+        int jumlahTerjual "8"
+        int hargaSatuan "harga saat order, rupiah"
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas (satu kalimat): Satu RESELLER membuat banyak ORDER, satu ORDER memuat satu atau lebih ITEM_ORDER, dan satu PRODUK bisa muncul di banyak ITEM_ORDER.
+
+Contoh nilai di bawah ini fiktif untuk uji aplikasi, bukan data dari narasumber. Level reseller (bronze, silver, gold) untuk Bonus tidak disimpan sebagai atribut, tetapi dihitung dari omzet bulanan: jumlah `jumlahTerjual` kali `hargaSatuan` dari semua ORDER reseller itu.
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| PRODUK | `kodeProduk` (PK) | teks | `SSG-01` | FW1, FW2 |
+| PRODUK | `namaProduk` | teks | `Sosis ayam` | FW1 |
+| PRODUK | `harga` | angka (rupiah) | `25000` | FW1, FW2 |
+| PRODUK | `tersedia` | ya/tidak | `ya` | FW1, P3 |
+| RESELLER | `kodeReseller` (PK) | teks | `R-01` | FW2, FW3 |
+| RESELLER | `panggilan` | teks | `Reseller A` | FW2, FW3 |
+| RESELLER | `persenKomisi` | angka (persen) | `10` | FW3 |
+| ORDER | `noOrder` (PK) | teks | `O-001` | FW2, P1 |
+| ORDER | `kodeReseller` (FK) | teks | `R-01` | FW2, FW3 |
+| ORDER | `tglOrder` | tanggal | `2026-12-11` | FW2, FW3 (komisi per bulan) |
+| ITEM_ORDER | `idItem` (PK) | teks | `O-001-1` | FW2 |
+| ITEM_ORDER | `noOrder` (FK) | teks | `O-001` | FW2, P1 |
+| ITEM_ORDER | `kodeProduk` (FK) | teks | `SSG-01` | FW2 |
+| ITEM_ORDER | `jumlahPesan` | angka | `10` | FW2, P3 |
+| ITEM_ORDER | `jumlahTerjual` | angka | `8` | FW3, Bonus, P3 |
+| ITEM_ORDER | `hargaSatuan` | angka (rupiah) | `25000` | FW3, Bonus |
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| Retur dan barang salah atau rusak | P3: 0 dari 3 narasumber pernah mengalaminya, dan tidak ada FW yang membutuhkannya. Kalau suatu hari terjadi, cukup dikoreksi lewat `jumlahTerjual`. |
+| Pembeli akhir (pelanggan reseller) sebagai entitas sendiri | FW1 sampai FW3 menghitung komisi per reseller, bukan per pembeli. Menyimpan data pembeli juga menambah data pribadi yang tidak perlu. |
+| Stok gudang dan pengiriman | Tidak ada FW yang menghitung stok atau ongkir. Barang habis hanya sekitar 2 kali sebulan (P3, N1 dan N2) dan cukup ditandai lewat `tersedia` dan `jumlahTerjual`. Keterlambatan pengiriman diberi tahu reseller lewat WhatsApp (N3) di luar aplikasi. |
