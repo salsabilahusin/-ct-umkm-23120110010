@@ -212,3 +212,4 @@ Kutipan langsung: "lebih enak beli di reseller karena bisa di anterin"
 | TA1 | Order masuk lewat WhatsApp dan dicatat di nota bon, lalu direkap ulang ke Excel. | N1, N2, N3 |
 | TA2 | Menghitung komisi akhir bulan dikerjakan manual dengan Excel dan memakan sekitar 1 jam. | N1, N2 |
 | TA3 | Pernah ada selisih jumlah penjualan antara Excel dan nota (sekitar 3 bulan lalu), dan diselesaikan dengan mengecek ulang nota satu per satu. | N1, N2 |
+
