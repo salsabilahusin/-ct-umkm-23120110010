@@ -146,30 +146,30 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
-| PAS | `<isi>` | `<isi>` | `<isi>` |
+| PTS | 1 | belum ada | Decomposition |
+| PAS | 0 | belum ada | belum ada |
 
 ### Fase PTS
 
 Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
 
-#### J01 · `<isi: judul singkat>`
+#### J01 · Pemetaan Fitur Wajib kasus 34
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
+**Tanggal:** 11 Desember 2026, minggu kickoff
 
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+**Tujuan:** Memastikan butir Fitur Wajib dan Tantangan Bonus kasus 34 (Reseller frozen food) disalin sama persis dari bank kasus ke README bagian 5, lalu memecahnya menjadi FW.
 
 **Prompt:**
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+> (tool AI: Claude) lanjut fitur wajib FW1 sampai FW4 dan bonus di README
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+**Ringkasan jawaban AI:** AI membuka bank kasus dan mengambil baris No. 34. Fitur Wajib di bank kasus: "Katalog, order per reseller, hitung komisi otomatis" (3 butir dipisah koma), dan bonusnya level reseller (bronze/silver/gold) berdasarkan omzet. AI memberi tahu bahwa FW hanya sampai FW3, bukan FW4, lalu menulis bagian 5 README dengan FW1 Katalog, FW2 Order per reseller, FW3 Hitung komisi otomatis, dan Bonus level reseller.
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+**Penilaian saya:** benar
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+**Koreksi & alasan:** Tidak ada kesalahan AI di entri ini, jadi tidak dihitung sebagai kesalahan AI dikoreksi. Permintaan FW1 sampai FW4 di prompt adalah keliru dari saya sendiri, karena bank kasus 34 hanya punya 3 butir. Saya memakai FW1 sampai FW3 sesuai bank kasus. Pemeriksaan: [KONFIRMASI: ganti kalimat ini dengan pemeriksaanmu sendiri, misalnya "saya membuka spreadsheet bank kasus, mencocokkan baris No. 34, dan menghitung butir yang dipisah koma"; hanya tulis kalau kamu benar-benar melakukannya]. Hasilnya ada di `README.md` bagian 5.
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+**Pilar CT:** Decomposition
 
 ### Fase PAS
 
