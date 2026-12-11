@@ -1,10 +1,5 @@
 # Reseller Frozen Food: Hitung Komisi Reseller Otomatis
 
-> [!IMPORTANT]
-> **Isi saat kickoff, lalu jadikan commit pertama kamu.** Bagian yang wajib terisi di commit pertama: **1. Identitas**, **2. Kasus**, dan **3. Data lapangan** (kolom "Rencana" saja). Hapus setiap teks `<isi: ...>` seutuhnya (termasuk tanda `< >`), lalu tulis isianmu sendiri di tempatnya. Bagian lain diisi bertahap sesuai minggu di **Timeline**.
->
-> Kotak petunjuk seperti ini boleh kamu hapus setelah bagiannya terisi.
-
 ## 1. Identitas
 
 Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membukanya tanpa undangan. Nama lengkap tidak perlu ditulis di sini karena sudah ada di Edlink.
@@ -12,8 +7,8 @@ Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membuka
 | | |
 |---|---|
 | NIM | `23120110010` |
-| Nama panggilan (opsional) | |
-| Repo | `https://github.com/USERNAME_GITHUB_KAMU/ct-umkm-23120110010` |
+| Nama panggilan (salsa) | |
+| Repo | `https://github.com/salsabilahusin/ct-umkm-23120110010` |
 
 ## 2. Kasus
 
@@ -25,7 +20,7 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 | Jenis UMKM | Reseller frozen food |
 | Kelompok kasus | Member, tagihan & loyalitas |
 | Masalah utama (bank kasus) | Komisi reseller dihitung manual tiap bulan |
-| Masalah utama (kalimatku) | Pemilik usaha reseller frozen food kehilangan waktu dan berisiko salah hitung setiap akhir bulan, karena komisi tiap reseller harus dihitung manual dari nota dan rekap Excel. |
+| Masalah utama (kalimatku) | Pemilik usaha reseller frozen food kehilangan sekitar satu jam dan berisiko salah hitung setiap akhir bulan, karena komisi tiap reseller dihitung manual dari nota bon dan rekap Excel. |
 | Tantangan Bonus | Level reseller (bronze/silver/gold) berdasarkan omzet |
 
 ## 3. Data lapangan: rencana dan realisasi
@@ -67,16 +62,12 @@ Salin Fitur Wajib dari bank kasus **apa adanya**: setiap butir yang dipisah koma
 
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
-- [ ] **FW1** `<isi: butir pertama Fitur Wajib>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW2** `<isi: butir kedua>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW3** `<isi: butir ketiga>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **Bonus** `<isi: Tantangan Bonus, opsional>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW1** Katalog · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW2** Order per reseller · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW3** Hitung komisi otomatis · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **Bonus** Level reseller (bronze/silver/gold) berdasarkan omzet · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
 
 Jumlah baris FW mengikuti jumlah butir di bank kasus; tambah atau hapus baris kalau jumlahnya bukan tiga. Tantangan Bonus opsional: menambah nilai PAS sampai 10 poin, dengan nilai akhir PAS maksimal 100. Bonus hanya dihitung kalau semua FW berjalan di link live. Centang kotak `[x]` hanya kalau status sudah **Teruji**, lalu ganti `(diisi PAS−2)` dengan kode kasus ujinya, misalnya `U01, U04`.
-
-Contoh satu baris yang sudah selesai (kasus netral, bukan dari bank kasus). Hapus contoh ini setelah kamu paham formatnya:
-
-- [x] **FW1** Tiket servis bernomor · Status: `Teruji` · Kasus uji: `U01, U06`
 
 ## 6. Cara menjalankan di komputer sendiri
 

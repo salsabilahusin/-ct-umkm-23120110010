@@ -146,7 +146,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | 1 | belum ada | Decomposition |
+| PTS | 5 | J02, J03 | Decomposition, Pattern Recognition, Algorithm Design, Evaluation |
 | PAS | 0 | belum ada | belum ada |
 
 ### Fase PTS
@@ -170,6 +170,78 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 **Koreksi & alasan:** Tidak ada kesalahan AI di entri ini, jadi tidak dihitung sebagai kesalahan AI dikoreksi. Permintaan FW1 sampai FW4 di prompt adalah keliru dari saya sendiri, karena bank kasus 34 hanya punya 3 butir. Saya memakai FW1 sampai FW3 sesuai bank kasus. Pemeriksaan: [KONFIRMASI: ganti kalimat ini dengan pemeriksaanmu sendiri, misalnya "saya membuka spreadsheet bank kasus, mencocokkan baris No. 34, dan menghitung butir yang dipisah koma"; hanya tulis kalau kamu benar-benar melakukannya]. Hasilnya ada di `README.md` bagian 5.
 
 **Pilar CT:** Decomposition
+
+#### J02 · Pohon masalah kasus 34
+
+**Tanggal:** 11 Desember 2026, minggu kickoff
+
+**Tujuan:** Menyusun pohon masalah Mermaid untuk `docs/02-decomposition.md` dari data lapangan di `docs/01`.
+
+**Prompt:**
+
+> (tool AI: Claude) karena isi docs/01 data lapangan sudah di revisi, lanjut isi doc/02 decomplisition  ini template nya
+
+**Ringkasan jawaban AI:** AI membuat pohon dengan satu akar, tiga cabang tingkat 1 (pencatatan order, rekap penjualan, perhitungan komisi), dan anak sampai tingkat 3. FW1, FW2, dan FW3 masing-masing muncul di satu node. AI juga membuat tabel bukti dari N1, N2, dan N3 untuk setiap cabang.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** Aturan `02` meminta kalimat akar sama dengan baris "Masalah utama (kalimatku)" di README bagian 2. Saya membandingkan keduanya. Akar dari AI berbunyi "Pemilik usaha reseller frozen food kehilangan sekitar satu jam dan berisiko salah hitung setiap akhir bulan, karena komisi tiap reseller dihitung manual dari nota bon dan rekap Excel". README berbunyi "Pemilik usaha reseller frozen food kehilangan waktu dan berisiko salah hitung setiap akhir bulan, karena komisi tiap reseller harus dihitung manual dari nota dan rekap Excel." Keduanya berbeda. Saya memilih kalimat akar karena lebih spesifik dan didukung jawaban N1 dan N2 tentang perhitungan sekitar 1 jam. Koreksinya: kalimat di README bagian 2 diganti menjadi sama persis dengan akar, dan hasilnya ada di commit "Samakan kalimat masalah di README dengan akar pohon masalah".
+
+**Pilar CT:** Decomposition
+
+#### J03 · Pola dan model data kasus 34
+
+**Tanggal:** 11 Desember 2026, minggu kickoff
+
+**Tujuan:** Menghitung pola dari data `01` dan menyusun model data untuk `docs/03-pattern-abstraction.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) lanjut untuk comit isi docs/03 pattern abstraction ini templatenya
+
+**Ringkasan jawaban AI:** AI menulis tiga pola dengan hitungan "x dari y": order masuk lewat WhatsApp dan dicatat dua kali, perhitungan akhir bulan manual sekitar 1 jam, serta barang habis dan retur nol. AI juga membuat empat entitas (PRODUK, RESELLER, ORDER, ITEM_ORDER) dengan diagram ER dan tiga hal yang diabaikan.
+
+**Penilaian saya:** salah
+
+**Koreksi & alasan:** Saya mencocokkan setiap hitungan dengan jawaban narasumber di `docs/01`. Dua angka tidak ada di data. Pertama, di P3 AI menulis "N3 pernah 1 pesanan yang kosong", padahal jawaban N3 nomor 3 hanya menyebut pernah ada produk yang dipesan kosong, tanpa jumlah kejadian. Kedua, di P1 AI menulis selisih Excel dan nota "terjadi 1 kali dalam sekitar 3 bulan terakhir", padahal jawaban N1 nomor 4 dan N2 nomor 3 hanya menyebut kejadian sekitar 3 bulan lalu, tanpa jumlah kejadian. Angka yang tidak ada di data tidak boleh dipakai sebagai hitungan. Koreksinya: P3 diubah menjadi "N3 pernah mengalami produk yang dipesan kosong, jumlah kejadiannya tidak disebut", dan P1 diubah menjadi "pernah terjadi sekitar 3 bulan lalu ... (jumlah kejadiannya tidak disebut)". Hasilnya ada di `docs/03-pattern-abstraction.md` bagian 5.1, commit "Perbaiki hitungan P1 dan P3 di docs/03 sesuai jawaban narasumber".
+
+**Pilar CT:** Pattern Recognition
+
+#### J04 · Flowchart dan pseudocode FW1 sampai FW3
+
+**Tanggal:** 11 Desember 2026, minggu kickoff
+
+**Tujuan:** Membuat input, output, flowchart, pseudocode, dan kasus tepi untuk setiap Fitur Wajib di `docs/04-algorithm.md`.
+
+**Prompt:**
+
+> (tool AI: Claude) lanjut untuk commit isi docs/04 algorithm ini templatenya
+
+**Ringkasan jawaban AI:** AI membuat tiga bagian: FW1 Katalog (validasi produk dan harga), FW2 Order per reseller (validasi, produk habis menghasilkan `jumlahTerjual` 0, nomor order otomatis), dan FW3 Hitung komisi otomatis (omzet per reseller per bulan dikali `persenKomisi`). Setiap FW punya flowchart, pseudocode, dan kasus tepi. Uji tangan dibuat untuk FW3.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Tidak ada kesalahan AI yang saya temukan di entri ini, jadi tidak dihitung sebagai kesalahan AI dikoreksi. Saya menelusuri uji tangan FW3 dengan kalkulator: 8 × 25000 = 200000, 5 × 40000 = 200000, omzet 400000, dan 400000 × 10 / 100 = 40000, sama dengan tabel. Saya juga memeriksa bahwa setiap keputusan di flowchart punya dua cabang berlabel dan nama atributnya sama dengan `docs/03`. Tiga aturan di FW2 dan FW3 adalah asumsi desain, bukan dari data: pembulatan komisi ke rupiah terdekat, `persenKomisi` per reseller, dan `noOrder` dari nomor terbesar ditambah 1. Aturan komisi yang sebenarnya belum saya konfirmasi ke N1.
+
+**Pilar CT:** Algorithm Design
+
+#### J05 · README bagian 1 sampai 3
+
+**Tanggal:** 11 Desember 2026, minggu kickoff
+
+**Tujuan:** Mengisi identitas, kasus, dan rencana data lapangan di README untuk kasus nomor 34.
+
+**Prompt:**
+
+> (tool AI: Claude) bantu gue mengerjakan dari awal di muali dari isi identitas kasus dan rencana data lapangan di readme [...] dengan nomer kasus 34
+
+**Ringkasan jawaban AI:** AI membuka spreadsheet bank kasus dan menemukan kasus 34, Reseller frozen food. AI menulis jenis UMKM, kelompok kasus, masalah utama, dan tantangan bonus, serta rencana data lapangan Jalur A dengan tiga narasumber. NIM diisi dari baris kasus 34 di spreadsheet.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Tidak ada kesalahan AI yang saya temukan di entri ini, jadi tidak dihitung sebagai kesalahan AI dikoreksi. Saya mencocokkan nomor kasus, jenis UMKM, masalah utama, dan bonus di README dengan baris No. 34 di spreadsheet, dan NIM di README dengan NIM saya sendiri. Hasilnya ada di `README.md` bagian 1 sampai 3.
+
+**Pilar CT:** Evaluation
 
 ### Fase PAS
 
