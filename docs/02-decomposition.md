@@ -96,9 +96,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | Katalog |
+| FW2 | Order per reseller |
+| FW3 | Hitung komisi otomatis |
 
 ### 5.2 Pohon masalah
 
@@ -106,25 +106,30 @@ Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini a
 
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+    R["Pemilik usaha reseller frozen food kehilangan sekitar satu jam dan berisiko salah hitung setiap akhir bulan, karena komisi tiap reseller dihitung manual dari nota bon dan rekap Excel"]
+    R --> A["1. Pencatatan order reseller"]
+    R --> B["2. Rekap penjualan per reseller"]
+    R --> C["3. Perhitungan komisi akhir bulan"]
+    A --> A1["1.1 Tampilkan daftar produk dan harga ke reseller"]
+    A --> A2["1.2 Catat pesanan yang masuk lewat WhatsApp"]
+    A1 --> A11["1.1.1 Simpan dan tampilkan katalog produk beserta harga (FW1)"]
+    A2 --> A21["1.2.1 Catat order per reseller: produk, jumlah, dan tanggal (FW2)"]
+    B --> B1["2.1 Pindahkan order dari nota bon ke rekap"]
+    B --> B2["2.2 Cocokkan jumlah transaksi di nota dengan rekap"]
+    B1 --> B11["2.1.1 Jumlahkan produk terjual dan omzet tiap reseller"]
+    B2 --> B21["2.2.1 Hitung hanya produk yang benar-benar terjual saat barang habis"]
+    C --> C1["3.1 Tentukan dasar komisi dari penjualan yang terjual"]
+    C --> C2["3.2 Hitung komisi tiap reseller"]
+    C --> C3["3.3 Tentukan level reseller dari omzet (Bonus)"]
+    C2 --> C21["3.2.1 Hitung komisi otomatis dari omzet tiap reseller (FW3)"]
+    classDef fw fill:#e6f4ea,stroke:#1e7d32,color:#000
+    class A11,A21,C21 fw
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. Pencatatan order reseller | N1 dan N2: order masuk lewat WhatsApp lalu dicatat di nota bon. N3: daftar produk dan harga diterima dari reseller lewat WhatsApp berupa foto produk dan daftar harga. |
+| 2. Rekap penjualan per reseller | N1 dan N2: sekitar 3 bulan lalu jumlah penjualan di Excel berbeda dengan nota, diselesaikan dengan mengecek ulang nota dan Excel. N1 dan N2: barang habis sekitar 2 kali sebulan, jadi penjualan dihitung dari produk yang benar-benar terjual. |
+| 3. Perhitungan komisi akhir bulan | N1 dan N2: menghitung komisi atau perhitungan akhir bulan dikerjakan manual dengan Excel dan memakan sekitar 1 jam. |
